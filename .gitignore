@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Secrets
+.secret_key
+.env
+
+# Local data and backups
+progress.db
+*.db
+backups/
+
+# macOS / editor
+.DS_Store
+.vscode/

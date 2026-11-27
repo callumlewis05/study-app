@@ -1,0 +1,23 @@
+[project]
+name = "revision"
+version = "2.0.0"
+description = "Spaced-repetition revision app, with a full French course built in."
+requires-python = ">=3.11"
+dependencies = ["flask"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["backups", "node_modules", ".venv"]
+
+[tool.ruff.lint]
+# pycodestyle, pyflakes, warnings, import order, bugbear, pyupgrade, naming, simplify
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# The content files are mostly long French text, which reads better on one line than wrapped mid-sentence.
+"data.py" = ["E501"]
+"grammar.py" = ["E501"]
+"practice.py" = ["E501"]
+"practice_es.py" = ["E501"]
+"spanish.py" = ["E501"]

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Révisions</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='6' width='22' height='16' rx='3' fill='%232747d0'/%3E%3Crect x='7' y='10' width='22' height='16' rx='3' fill='%23c42f39'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap head">
+        <h1 id="apptitle">Révisions</h1>
+        <div class="headr">
+          <div class="today" id="today" aria-live="polite"></div>
+          <button class="acct" id="acct" aria-haspopup="dialog">Sign in</button>
+        </div>
+      </div>
+      <!-- Filled in for the current subject by shell.js -->
+      <nav class="wrap tabs" id="tabs" role="tablist" aria-label="Sections" hidden></nav>
+    </header>
+
+    <main class="wrap">
+      <!-- The subject picker -->
+      <section id="home" hidden></section>
+
+      <!-- Subjects with a built-in roadmap (Spanish) -->
+      <section id="roadmap" hidden></section>
+
+      <!-- Flashcards: choosing what to study, the session, and the card editor -->
+      <section id="study" hidden>
+        <div id="setup"></div>
+        <div id="session" hidden></div>
+        <div id="manage" hidden></div>
+      </section>
+
+      <!-- French only -->
+      <section id="verbs" hidden></section>
+      <section id="numbers" hidden></section>
+      <section id="grammar" hidden>
+        <div class="bar">
+          <select id="gcourse" aria-label="Filter by course"></select>
+          <input
+            type="search"
+            id="gq"
+            placeholder="Search grammar (e.g. partitif, mieux, imperative)…"
+            aria-label="Search grammar"
+          />
+          <select id="gfilter" aria-label="Filter by status">
+            <option value="all">All topics</option>
+            <option value="todo">Not yet understood</option>
+            <option value="done">Understood</option>
+          </select>
+          <button class="btn" id="gexpand">Expand all</button>
+        </div>
+        <p class="gstat" id="gstat"></p>
+        <div id="glist"></div>
+      </section>
+
+      <section id="progress" hidden></section>
+    </main>
+    <div id="toast" role="status"></div>
+
+    <dialog id="auth" aria-labelledby="auth-title">
+      <form method="dialog" class="dlg" id="authbox"></form>
+    </dialog>
+
+    <script type="module" src="/static/js/main.js"></script>
+  </body>
+</html>
